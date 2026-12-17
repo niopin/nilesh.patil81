@@ -1,0 +1,37 @@
+Power shell
+
+
+Create zip to txt file :--
+--------------------------------------------------------------------------------------------------------------
+
+$zipPath = "C:\Git_Home\apm0010445-vmapsource-vmap_source\NP0279\NIFTY500_Bullish_Research_Assistant.zip"
+$textPath = "C:\Git_Home\apm0010445-vmapsource-vmap_source\NP0279\NIFTY500_Bullish_Research_Assistant.zip.base64.txt"
+
+[System.IO.File]::WriteAllText(
+    $textPath,
+    [System.Convert]::ToBase64String(
+        [System.IO.File]::ReadAllBytes($zipPath)
+    )
+)
+
+Write-Host "Created: $textPath"
+--------------------------------------------------------------------------------------------------------------
+
+Convert Text To Zip:- 
+--------------------------------------------------------------------------------------------------------------
+$textPath = "C:\Nilesh\Rhythm\NIFTY500_Bullish_Research_Assistant.zip.base64.txt"
+$zipPath = "C:\Nilesh\Rhythm\NIFTY500_Bullish_Research_Assistant.zip"
+
+if (-not (Test-Path -LiteralPath $textPath)) {
+    throw "Base64 text file not found: $textPath"
+}
+
+$base64 = [System.IO.File]::ReadAllText($textPath)
+$base64 = $base64 -replace '\s', ''
+
+$bytes = [System.Convert]::FromBase64String($base64)
+[System.IO.File]::WriteAllBytes($zipPath, $bytes)
+
+Write-Host "ZIP recreated successfully: $zipPath"
+Write-Host "ZIP size: $($bytes.Length) bytes"
+--------------------------------------------------------------------------------------------------------------
